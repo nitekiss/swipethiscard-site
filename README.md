@@ -19,7 +19,11 @@ app's own privacy stance.
   beside them) and declared in `fonts/fonts.css`, so a visit reaches no host
   but ours. The Privacy Policy (§9) says so; keep it true — no Google Fonts,
   CDNs or third-party scripts.
-- **`favicon.svg`** — the nav/footer brand mark, reused as the tab icon.
+- **`favicon.svg`**, **`favicon-32.png`**, **`apple-touch-icon.png`** — tab
+  and home-screen icons: the app icon's two cards on the ink tile.
+- **`brand/`** — the logo files (light/dark name lockups, symbol, app-icon
+  tile), their usage note and the script that draws them. The nav and footer
+  marks inline the same symbol. Read `brand/README.md` before using the mark.
 - **`robots.txt`** / **`sitemap.xml`** — crawler directives + sitemap.
 - **`vercel.json`** — `cleanUrls: true` so `/support`, `/privacy`, `/terms`
   serve without the `.html` extension, matching the site's internal links.
