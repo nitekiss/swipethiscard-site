@@ -42,9 +42,9 @@ order, and never make the two cards the same lightness.
 ## Clear space and minimum size
 
 - **Clear space:** keep empty space on every side at least as tall as the
-  capital **S** in the name (≈ 0.6 × the lockup's height). For the symbol or
+  capital **S** in the name (half the lockup's height). For the symbol or
   tile on its own, leave a quarter of its width.
-- **Minimum size:** the lockup at **18 px tall** (about 140 px wide) on screen,
+- **Minimum size:** the lockup at **18 px tall** (about 117 px wide) on screen,
   or 6 mm in print. The symbol alone at **16 px wide**. Below 32 px, prefer the
   tile (`favicon.svg`): the ink ground keeps the cards readable on any
   background.

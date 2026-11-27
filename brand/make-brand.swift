@@ -33,9 +33,9 @@ for run in CTLineGetGlyphRuns(line) as! [CTRun] { let n = CTRunGetGlyphCount(run
   for i in 0..<n { if let p = CTFontCreatePathForGlyph(font, glyphs[i], nil) { var t = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: pos[i].x, ty: 0); textPath.addPath(p, transform: t) } } }
 let tb = textPath.boundingBoxOfPath
 print("text bbox", tb, "capH", capH)
-// lockup layout (units = font units at SIZE 100): symbol height = 1.6 x cap height, centred on the cap band; gap = 0.42 x cap height
-let symH = 1.6*capH, symScale = symH/(SY1-SY0), symW = (SX1-SX0)*symScale
-let gap = 0.42*capH
+// lockup layout (font units at SIZE 100): symbol height = 2 x cap height (close to the site nav), centred on the cap band; gap = 0.5 x cap height
+let symH = 2.0*capH, symScale = symH/(SY1-SY0), symW = (SX1-SX0)*symScale
+let gap = 0.5*capH
 let textX = symW + gap - Double(tb.minX)
 let capMid = -capH/2 // baseline at 0, y down
 let symY = capMid - symH/2
