@@ -778,7 +778,13 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
       if (d.result === 'sent') {
         f.hidden = true;
         var done = document.getElementById('ea-done');
-        done.hidden = false; done.focus();
+        done.hidden = false; done.focus({ preventScroll: true });
+        // The form was much taller than the reply, so the reader would be
+        // left in the footer: bring the section's top to just under the nav.
+        var sec = document.getElementById('early-access');
+        var nav = document.querySelector('nav');
+        var top = sec.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0);
+        window.scrollTo(0, Math.max(0, top));
         return;
       }
       if (d.result === 'bad_email') { markEmail(true); email.focus(); }
