@@ -4,16 +4,23 @@ The public site for the SwipeThisCard app: landing page, support, privacy, and
 terms. Static HTML, no build step, no server, no analytics — matches the
 app's own privacy stance.
 
+## Standing rule — no analytics, no cookies, no tracking (D-236)
+
+The website (`swipethiscard.com`) and the catalog host (`swipethiscard.app`)
+never run web analytics, cookies or tracking scripts — no Vercel Analytics or
+Speed Insights, no Cloudflare Web Analytics beacon, no third-party script tags,
+pixels or embeds. The App Store "Data Not Collected" label depends on it.
+Changing this needs Mehmet's word and a new ledger entry first.
+
 ## Served files (repo root — Vercel serves these as-is)
 
 - **`index.html`** — the landing page (`/`). Device claim: iPhone, iPad,
   Apple Watch, per D-170. Includes the Beta sign-up and "tell me when it
   ships" sections.
 - **`support.html`** — served at `/support` (clean URL via `vercel.json`).
-- **`privacy.html`** — served at `/privacy`. State (North Carolina) and date
-  filled in 2026-09-27 on Mehmet's word; a visible "not yet in effect" notice
-  stays until Tessvane LLC is formed. When it is: remove the notice and set
-  "Last updated" to that day.
+- **`privacy.html`** — served at `/privacy`. In effect: Tessvane LLC (North
+  Carolina) is formed, and the "not yet in effect" notice came off with the
+  Apple-review pass (2026-11). "Last updated" is the day that change deployed.
 - **`terms.html`** — served at `/terms`. Same status as privacy.
 - **`fonts/`** — Archivo and IBM Plex Mono, self-hosted (OFL 1.1, licences
   beside them) and declared in `fonts/fonts.css`, so a visit reaches no host
@@ -45,8 +52,3 @@ HTML directly and commit.
 Vercel: `www` serves the site and the apex 308-redirects to it (check with
 `curl -sL`). The card-facts catalog lives separately on Cloudflare Pages at
 `swipethiscard.app/catalog/v1/`.
-
-## Still open
-
-- Privacy/Terms "not yet in effect" notice — comes off when Tessvane LLC is
-  formed; set "Last updated" to that day in the same change.
