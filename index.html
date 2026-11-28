@@ -771,7 +771,9 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
       method: 'POST',
       headers: { 'Accept': 'application/json' },
       body: new URLSearchParams(new FormData(f)),
-      credentials: 'omit'
+      // same-origin, not omit: the live site sets no cookies, so this sends
+      // none there; on a Vercel preview it carries the preview's sign-in.
+      credentials: 'same-origin'
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d.result === 'sent') {
         f.hidden = true;
