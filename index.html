@@ -133,18 +133,36 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 8
 .devices span{display:block;margin-top:5px;font-size:13.5px;line-height:1.55;color:var(--text-2)}
 .launch-foot{margin-top:14px;font-size:13px;color:var(--ash);font-family:var(--mono);letter-spacing:.01em}
 /* ---------- sign-up lanes ---------- */
-.signup{display:grid;gap:18px;margin-top:36px}
-@media(min-width:820px){.signup{grid-template-columns:1fr 1fr;gap:22px}}
-.su{background:var(--ink-2);border:1px solid var(--on-ink-line);border-radius:12px;padding:26px 26px 24px;display:flex;flex-direction:column}
-.su-k{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--sky)}
-.su h3{margin-top:11px;font-size:22px;letter-spacing:-.026em}
-.su>p{margin-top:11px;font-size:15px;line-height:1.65;color:var(--on-ink-dim)}
-.su-fill{flex:1 1 auto}
-.on-ink-sec a.su-cta{align-self:flex-start;margin-top:20px;padding:12px 19px;border-radius:10px;background:var(--amber);color:var(--ink);font-weight:650;font-size:14.6px;letter-spacing:-.012em;text-decoration:none;border:1px solid var(--amber)}
-.on-ink-sec a.su-cta:hover{background:#F2AE20;border-color:#F2AE20}
-.on-ink-sec a.su-cta.ghost{background:transparent;color:var(--sky);border-color:var(--on-ink-line)}
-.on-ink-sec a.su-cta.ghost:hover{border-color:var(--sky);background:rgba(86,178,233,.09)}
-.su-note{margin-top:13px;font-size:12.8px;line-height:1.55;color:var(--on-ink-dim);font-family:var(--mono);letter-spacing:.012em}
+/* ---------- early-access form (W2) ---------- */
+.ea-fc{margin-top:30px;max-width:560px;background:var(--ink-2);border:1px solid var(--on-ink-line);border-radius:12px;padding:26px}
+@media(max-width:600px){.ea-fc{padding:20px 18px;margin-top:24px}}
+.ea-fl{display:block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--sky);margin:0 0 8px;padding:0}
+.ea-in{width:100%;font:inherit;font-size:17px;padding:13px 14px;border-radius:10px;border:1px solid #3A5874;background:#0A1622;color:#fff}
+.ea-in::placeholder{color:#6F8599}
+.ea-in:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.ea-in[aria-invalid="true"]{border:2px solid var(--amber);padding:12px 13px}
+.ea-fc fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
+.ea-ck{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--on-ink-line);cursor:pointer}
+.ea-ck:first-of-type{border-top:0;padding-top:2px}
+.ea-ck input,.ea-rad input{accent-color:var(--amber);width:22px;height:22px;margin:1px 0 0;flex:0 0 auto}
+.ea-ck b{display:block;color:#fff;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.ea-ck small{display:block;color:var(--on-ink-dim);font-size:14.5px;line-height:1.5;margin-top:2px}
+.ea-rad{display:flex;gap:26px;flex-wrap:wrap}
+.ea-rad label{display:flex;gap:9px;align-items:center;font-size:16.5px;color:#fff;cursor:pointer}
+.ea-btn{font:inherit;font-weight:650;font-size:15.5px;min-height:48px;cursor:pointer}
+.ea-btn[disabled]{opacity:.7;cursor:progress}
+@media(max-width:600px){.ea-btn{width:100%;justify-content:center}}
+.ea-err{display:flex;gap:8px;align-items:flex-start;margin:9px 0 0;color:#F5C76A;font-size:14.5px;line-height:1.45}
+.ea-err[hidden]{display:none}
+.ea-err.big{margin-top:16px;font-size:15.5px;color:#FFD27A}
+.ea-ic{width:18px;height:18px;flex:0 0 auto;margin-top:1px}
+.ea-ok{display:flex;gap:12px;align-items:flex-start}
+.ea-ok .ea-ic{width:24px;height:24px}
+.ea-ok b{color:#fff;font-size:18px;line-height:1.35;letter-spacing:-.015em;display:block}
+.ea-ok p{margin:8px 0 0;color:var(--on-ink-dim);font-size:14.5px;line-height:1.55}
+.ea-fc[hidden]{display:none}
+.ea-fc:focus{outline:none}
+.ea-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .su-priv{margin-top:26px;font-size:13.6px;line-height:1.7;color:var(--on-ink-dim);max-width:76ch}
 .feat-device{--dw:min(200px,56vw)}
 .feat.wide .device{align-self:center}
@@ -670,24 +688,31 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
   <h2 style="margin:14px 0 16px;max-width:16ch">Get early access.</h2>
   <p class="lede">Join the beta, or hear the day it launches.</p>
 
-  <div class="signup">
-    <div class="su">
-      <div class="su-k">TestFlight</div>
-      <h3>Join the beta</h3>
-      <p>Invitations go out in waves through Apple&rsquo;s TestFlight ahead of launch. Bring the card whose dates make no sense.</p>
-      <div class="su-fill"></div>
-      <a class="su-cta" href="mailto:hello@swipethiscard.com?subject=Beta%20seat%20for%20SwipeThisCard&amp;body=I%27d%20like%20a%20TestFlight%20seat.%0A%0ACountry%20(United%20States%20or%20other)%3A">Ask for a beta seat &rarr;</a>
-    </div>
-    <div class="su">
-      <div class="su-k">App Store</div>
-      <h3>Tell me when it launches</h3>
-      <p>One email on the day SwipeThisCard goes live on the App Store, with the link.</p>
-      <div class="su-fill"></div>
-      <a class="su-cta ghost" href="mailto:hello@swipethiscard.com?subject=Tell%20me%20when%20SwipeThisCard%20launches&amp;body=Email%20me%20on%20the%20day%20it%20is%20on%20the%20App%20Store.">Email me on launch day &rarr;</a>
-    </div>
-  </div>
+  <form class="ea-fc" id="ea-form" method="post" action="/api/early-access">
+    <div class="ea-hp" aria-hidden="true"><label for="ea-website">Leave this empty</label><input id="ea-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="ref" value="">
 
-  <p class="su-priv">We'll only email you about what you choose. Ask us to remove your address any time and it is gone within 30 days. <a href="/privacy">Privacy Policy</a></p>
+    <label class="ea-fl" for="ea-email">Email</label>
+    <input class="ea-in" id="ea-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" required aria-describedby="ea-email-err">
+    <p class="ea-err" id="ea-email-err" hidden><svg class="ea-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z" fill="#E69F00"/><rect x="9" y="7.5" width="2" height="5.5" rx="1" fill="#0D1B2A"/><circle cx="10" cy="15.3" r="1.15" fill="#0D1B2A"/></svg><span>That doesn&rsquo;t look like an email address. Check it and try again.</span></p>
+
+    <fieldset aria-describedby="ea-pick-err"><legend class="ea-fl">Email me about</legend>
+      <label class="ea-ck"><input type="checkbox" name="beta" value="yes" checked><span><b>Beta invitations</b><small>Through Apple&rsquo;s TestFlight, in waves ahead of launch.</small></span></label>
+      <label class="ea-ck"><input type="checkbox" name="launch" value="yes" checked><span><b>The launch</b><small>One email the day it&rsquo;s on the App Store, with the link.</small></span></label>
+      <p class="ea-err" id="ea-pick-err" hidden><svg class="ea-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z" fill="#E69F00"/><rect x="9" y="7.5" width="2" height="5.5" rx="1" fill="#0D1B2A"/><circle cx="10" cy="15.3" r="1.15" fill="#0D1B2A"/></svg><span>Choose at least one.</span></p>
+    </fieldset>
+
+    <fieldset aria-describedby="ea-country-err"><legend class="ea-fl">Country</legend>
+      <div class="ea-rad"><label><input type="radio" name="country" value="US" required> United States</label><label><input type="radio" name="country" value="OTHER"> Other</label></div>
+      <p class="ea-err" id="ea-country-err" hidden><svg class="ea-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z" fill="#E69F00"/><rect x="9" y="7.5" width="2" height="5.5" rx="1" fill="#0D1B2A"/><circle cx="10" cy="15.3" r="1.15" fill="#0D1B2A"/></svg><span>Choose your country.</span></p>
+    </fieldset>
+
+    <button class="cta ea-btn" type="submit">Get early access</button>
+    <p class="ea-err big" id="ea-fail" role="alert" hidden><svg class="ea-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1Z" fill="#E69F00"/><rect x="9" y="7.5" width="2" height="5.5" rx="1" fill="#0D1B2A"/><circle cx="10" cy="15.3" r="1.15" fill="#0D1B2A"/></svg><span>That didn&rsquo;t go through. Please try again in a moment.</span></p>
+  </form>
+  <div class="ea-fc" id="ea-done" tabindex="-1" hidden><div class="ea-ok" role="status"><svg class="ea-ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12.5" rx="2.2" fill="#56B4E9"/><path d="M2.5 5.4 10 11l7.5-5.6" stroke="#0D1B2A" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg><div><b>Almost done &mdash; check your inbox and tap the link to confirm.</b><p>The email comes from hello@mail.swipethiscard.com. Not there in a few minutes? Look in spam or promotions.</p></div></div></div>
+
+  <p class="su-priv">We&rsquo;ll only email you about what you choose. Unsubscribe any time. <a href="/privacy">Privacy Policy</a></p>
   <p class="su-priv" style="margin-top:8px">Questions: <a href="mailto:hello@swipethiscard.com">hello@swipethiscard.com</a></p>
 </div></section>
 
@@ -709,5 +734,59 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
     <p class="legal" style="margin-top:16px">&copy; 2026 Tessvane LLC</p>
   </div>
 </div></div></footer>
+<script>
+(function () {
+  var f = document.getElementById('ea-form');
+  if (!f || !window.fetch || !window.URLSearchParams || !window.FormData) return;
+  f.noValidate = true;
+  var q = new URLSearchParams(location.search).get('ref');
+  if (q && /^[a-z0-9_-]{1,40}$/i.test(q)) f.elements.ref.value = q.toLowerCase();
+
+  var email = f.elements.email, btn = f.querySelector('button');
+  var label = btn.textContent;
+  function show(id, on) { document.getElementById(id).hidden = !on; }
+  function picked() { return f.elements.beta.checked || f.elements.launch.checked; }
+  function country() { return f.querySelector('input[name="country"]:checked'); }
+  function emailOk() { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()); }
+  function markEmail(bad) { show('ea-email-err', bad); if (bad) email.setAttribute('aria-invalid', 'true'); else email.removeAttribute('aria-invalid'); }
+
+  email.addEventListener('blur', function () { if (email.value.trim()) markEmail(!emailOk()); });
+  email.addEventListener('input', function () { if (email.getAttribute('aria-invalid')) markEmail(!emailOk()); });
+  f.addEventListener('change', function (e) {
+    if (e.target.type === 'checkbox' && picked()) show('ea-pick-err', false);
+    if (e.target.type === 'radio') show('ea-country-err', false);
+  });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    show('ea-fail', false);
+    var badEmail = !emailOk(), badPick = !picked(), badCountry = !country();
+    markEmail(badEmail); show('ea-pick-err', badPick); show('ea-country-err', badCountry);
+    if (badEmail) return email.focus();
+    if (badPick) return f.elements.beta.focus();
+    if (badCountry) return f.querySelector('input[name="country"]').focus();
+
+    btn.disabled = true; btn.textContent = 'Sending\u2026';
+    fetch(f.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new URLSearchParams(new FormData(f)),
+      credentials: 'omit'
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.result === 'sent') {
+        f.hidden = true;
+        var done = document.getElementById('ea-done');
+        done.hidden = false; done.focus();
+        return;
+      }
+      if (d.result === 'bad_email') { markEmail(true); email.focus(); }
+      else if (d.result === 'bad_choice') { show('ea-pick-err', !picked()); show('ea-country-err', !country()); }
+      else show('ea-fail', true);
+    }).catch(function () { show('ea-fail', true); }).then(function () {
+      btn.disabled = false; btn.textContent = label;
+    });
+  });
+})();
+</script>
 </body>
 </html>

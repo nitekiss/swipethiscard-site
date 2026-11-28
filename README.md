@@ -1,8 +1,9 @@
 # SwipeThisCard — marketing site
 
 The public site for the SwipeThisCard app: landing page, support, privacy, and
-terms. Static HTML, no build step, no server, no analytics — matches the
-app's own privacy stance.
+terms. Static HTML, no build step, no analytics — matches the app's own
+privacy stance. The one server piece is the early-access signup (three small
+Vercel functions in `api/`, below).
 
 ## Standing rule — no analytics, no cookies, no tracking (D-236)
 
@@ -50,7 +51,7 @@ Changing this needs Mehmet's word and a new ledger entry first.
 - `python3 scripts/check-copy.py` checks all of the above, the Apple Watch
   wording, and that no page loads a third-party script or links to a host
   outside the allowlist. It must print `check-copy: OK`.
-- `copy/` and `scripts/` are kept off the live site by `.vercelignore`.
+- `copy/`, `scripts/`, `supabase/` and `test/` are kept off the live site by `.vercelignore`.
 - **`og-image-v2.jpg`** is the social preview (1200x630), drawn from
   `brand/og-image-v2.html` in headless Chrome. A new file name busts the
   share-preview caches; the old `og-image.jpg` is kept for links already shared.
@@ -58,6 +59,47 @@ Changing this needs Mehmet's word and a new ledger entry first.
 Every page above is a full standalone document (own `<head>`, meta
 description, canonical URL). There is no separate build step — edit the
 HTML directly and commit.
+
+## Early-access signup (W2, D-238 cl. 14–18)
+
+The homepage's **Early access** form is a plain HTML form that posts to
+`/api/early-access`; the page's own inline script only shows the reply in
+place. Without JavaScript (in-app browsers) it still works and answers with a
+page. No third-party script, cookie or host on the page — D-236 holds.
+
+- **`api/early-access.js`** — the signup: same-site check, honeypot field
+  (`website`), validation, then the database decides `send` / `skip` /
+  `limited`; on `send`, one confirmation email through Resend. The reply is
+  identical for new and known addresses.
+- **`api/confirm.js`** — the email's confirm link: works once, for 7 days,
+  and opens a "You're on the list" page that names what the person chose
+  (`ea_confirm` returns `{beta, launch}`); after that a "This link no longer
+  works" page (410). `HEAD` never confirms.
+- **`api/unsubscribe.js`** — the email's unsubscribe link: `GET` shows one
+  button (mail scanners open links on their own, so a visit never deletes);
+  `POST` deletes the address — from that button and from mail apps' own
+  one-click Unsubscribe (RFC 8058 header).
+- **`lib/early-access.js`** — shared helpers, the email (HTML and plain
+  text) and the reply pages, all in the site's look. The email's only image
+  is the two-card logo, `brand/email-symbol.png`, one file the same for
+  everyone — it cannot tell who opened what. The confirm page's art is
+  `img/hero-art.png`. The pages carry no script and load nothing off-site. **`config.postalAddress` holds Tessvane's UPS mailbox address (given
+  by Mehmet, 2026-11-28), printed in every email's footer for CAN-SPAM; if it
+  is ever set to `null` the form refuses every signup (503) and no email can
+  go out.** Never his home address.
+- **`supabase/early-access.sql`** — the tables, the four database functions
+  and the hourly clean-up. Run in the Supabase SQL editor of project
+  `swipethiscard-signup`; safe to re-run. `supabase/early-access-verify.sql`
+  checks the locks and every path on throwaway rows and deletes them.
+- **Limits:** 5 attempts per internet address per hour (kept only as a keyed
+  one-way hash, for one hour); 1 confirmation email per address per 24 hours;
+  60 confirmation emails a day in all (Resend's Free plan, 100 a day, is
+  shared with Velnoriq).
+- **Keys** live only in Vercel → Project → Settings → Environment Variables
+  (Production and Preview): `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`. Never in
+  the repo, never in chat, never pulled to a laptop.
+- **Tests:** `node --test test/*.test.js` (Node 24, no dependencies; fetch is
+  mocked, nothing is sent).
 
 ## Deploy (Vercel, static — no build step)
 

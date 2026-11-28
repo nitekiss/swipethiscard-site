@@ -1,2 +1,4 @@
 copy/
 scripts/
+supabase/
+test/

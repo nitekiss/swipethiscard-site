@@ -17,6 +17,7 @@ tab icon and the app all show the same two cards.
 | `/favicon-32.png` | 32×32 tab icon for browsers without SVG icons |
 | `/apple-touch-icon.png` | 180×180, opaque; iOS rounds the corners itself |
 | `make-brand.swift` | Regenerates all of the above from one set of numbers |
+| `email-symbol.png` | 78×60, shown at 26×20 in the early-access emails (emails can't show SVG); rendered from `swipethiscard-symbol.svg` in headless Chrome, not by `make-brand.swift` |
 
 The name in the lockups is Archivo Bold at −0.03em tracking (the site's nav
 type), **converted to shapes**, so it looks the same where the font isn't
