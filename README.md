@@ -14,9 +14,9 @@ Changing this needs Mehmet's word and a new ledger entry first.
 
 ## Served files (repo root — Vercel serves these as-is)
 
-- **`index.html`** — the landing page (`/`). Device claim: iPhone, iPad,
-  Apple Watch, per D-170. Includes the Beta sign-up and "tell me when it
-  ships" sections.
+- **`index.html`** — the landing page (`/`). Device claim: iPhone (with the
+  home-screen widget) and iPad; Apple Watch only ever as "Apple Watch: coming
+  in a free update" (D-238). One early-access section at the bottom.
 - **`support.html`** — served at `/support` (clean URL via `vercel.json`).
 - **`privacy.html`** — served at `/privacy`. In effect: Tessvane LLC (North
   Carolina) is formed, and the "not yet in effect" notice came off with the
@@ -34,6 +34,26 @@ Changing this needs Mehmet's word and a new ledger entry first.
 - **`robots.txt`** / **`sitemap.xml`** — crawler directives + sitemap.
 - **`vercel.json`** — `cleanUrls: true` so `/support`, `/privacy`, `/terms`
   serve without the `.html` extension, matching the site's internal links.
+
+## Copy rules (D-238) — run the checker before every push
+
+- **The condition line is single-source.** Its text lives in
+  `copy/condition-line.txt`. Every use is an element marked
+  `data-copy="condition-line"` carrying exactly that text, and it sits next to
+  every timing claim. To change the wording, change the file and every marked
+  use together.
+- **Banned on every page:** "free loan", "free money", "guaranteed", "float
+  engine", any "calculator" label, and "interest-free" unless the condition
+  line sits beside it. Say "estimated days to pay". Examples are purchases
+  only, on illustrative dates with made-up card names (Maple Card, Lantern
+  Card).
+- `python3 scripts/check-copy.py` checks all of the above, the Apple Watch
+  wording, and that no page loads a third-party script or links to a host
+  outside the allowlist. It must print `check-copy: OK`.
+- `copy/` and `scripts/` are kept off the live site by `.vercelignore`.
+- **`og-image-v2.jpg`** is the social preview (1200x630), drawn from
+  `brand/og-image-v2.html` in headless Chrome. A new file name busts the
+  share-preview caches; the old `og-image.jpg` is kept for links already shared.
 
 Every page above is a full standalone document (own `<head>`, meta
 description, canonical URL). There is no separate build step — edit the
