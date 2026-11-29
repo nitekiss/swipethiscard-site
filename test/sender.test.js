@@ -189,14 +189,15 @@ test('no postal address: refuses before claiming anyone', async () => {
   assert.equal(calls.length, 0);
 });
 
-test('a preview\'s links and logo point at the preview', async () => {
+test('a preview\'s unsubscribe link points at the preview; the logo always at the live site', async () => {
   process.env.VERCEL_ENV = 'preview';
   const host = 'swipethiscard-site-git-sender-16-uss-mrp.vercel.app';
   claimAnswer = { slug: 'sender-test', mode: 'test', recipients: [{ to: 'hello@swipethiscard.com', i: 0 }] };
   await call({ method: 'POST', host, headers: { origin: `https://${host}` } });
   const [m] = sends();
   assert.ok(m.body.text.includes(`https://${host}/api/unsubscribe?t=`));
-  assert.ok(m.body.html.includes(`<img src="https://${host}/brand/email-symbol.png"`));
+  assert.ok(m.body.html.includes('<img src="https://www.swipethiscard.com/brand/email-symbol.png"'));
+  assert.ok(!m.body.html.includes(`https://${host}/brand/`));
 });
 
 // ---------------------------------------------------------------- the email itself
