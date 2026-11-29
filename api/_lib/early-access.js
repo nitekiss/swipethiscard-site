@@ -534,6 +534,6 @@ module.exports = {
   baseUrl, sameSite, newToken, sha256, ipHash, readForm, queryParam, wantsJson,
   rpc, sendEmail, confirmationEmail, page, confirmedPage, offListPage, button,
   sendPage, sendJson, CONDITION_LINE, CHOICES,
-  // For the list sender (lib/sender.js): the confirmation email's look and settings.
+  // For the list sender (api/_lib/sender.js): the confirmation email's look and settings.
   esc, eyebrow, C, F_SANS, F_MONO, FROM, REPLY_TO, LIVE_BASE, PREVIEW_HOST,
 };

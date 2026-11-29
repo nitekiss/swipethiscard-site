@@ -3,7 +3,7 @@
 // "no longer works" page, which says what to do and reveals nothing else.
 'use strict';
 
-const ea = require('../lib/early-access');
+const ea = require('./_lib/early-access');
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 

@@ -1,6 +1,6 @@
 // The list sender's email (app roadmap item 16): a beta wave or the launch,
 // to confirmed people who chose it. The same look as the confirmation email
-// (lib/early-access.js) — tables and inline styles, readable with pictures
+// (api/_lib/early-access.js) — tables and inline styles, readable with pictures
 // blocked, one picture (the logo, the same file for everyone, so it cannot
 // tell us who opened it), no open or click tracking — and the same footer:
 // Tessvane LLC's mailbox address, a one-tap unsubscribe, the Privacy Policy.
@@ -16,7 +16,7 @@ const BECAUSE = {
   launch: 'an email when the app launches',
 };
 
-// A campaign file (campaigns/<slug>.js) supplies the words; checkCampaign
+// A campaign file (api/_campaigns/<slug>.js) supplies the words; checkCampaign
 // says what is missing or wrong, so a bad file fails the tests, not a send.
 function checkCampaign(k) {
   const problems = [];

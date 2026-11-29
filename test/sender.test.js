@@ -1,4 +1,4 @@
-// Tests for the list sender (api/send-wave.js, lib/sender.js, campaigns/).
+// Tests for the list sender (api/send-wave.js, api/_lib/sender.js, api/_campaigns/).
 // Node's own test runner, no network: Supabase and Resend are a fake fetch.
 //   node --test test/*.test.js
 'use strict';
@@ -12,9 +12,9 @@ const { Readable } = require('node:stream');
 process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
 process.env.RESEND_API_KEY = 're_test';
 
-const ea = require('../lib/early-access');
-const { campaignEmail, checkCampaign } = require('../lib/sender');
-const campaigns = require('../campaigns');
+const ea = require('../api/_lib/early-access');
+const { campaignEmail, checkCampaign } = require('../api/_lib/sender');
+const campaigns = require('../api/_campaigns');
 const sendWave = require('../api/send-wave');
 
 const SECRET = 'cron-secret-for-tests-0123456789';
@@ -225,7 +225,7 @@ test('an email will not build without the mailbox address', () => {
 });
 
 test('every campaign file is complete, listed under its own name, and keeps the copy rules', () => {
-  const files = fs.readdirSync(path.join(__dirname, '..', 'campaigns')).filter((f) => f !== 'index.js');
+  const files = fs.readdirSync(path.join(__dirname, '..', 'api', '_campaigns')).filter((f) => f !== 'index.js');
   assert.deepEqual(files.map((f) => f.replace(/\.js$/, '')).sort(), Object.keys(campaigns).sort(), 'every file is listed in index.js');
   for (const k of Object.values(campaigns)) {
     assert.deepEqual(checkCampaign(k), [], k.slug);

@@ -52,6 +52,10 @@ Changing this needs Mehmet's word and a new ledger entry first.
   wording, and that no page loads a third-party script or links to a host
   outside the allowlist. It must print `check-copy: OK`.
 - `copy/`, `scripts/`, `supabase/` and `test/` are kept off the live site by `.vercelignore`.
+- **Server code lives only under `api/`.** Vercel serves nothing from `api/` as a
+  file, and a name starting with `_` is never a function, so the shared code
+  (`api/_lib/`) and the email words (`api/_campaigns/`) are not readable on the
+  site. Never put server code or an unsent email's words at the repo root.
 - **`og-image-v2.jpg`** is the social preview (1200x630), drawn from
   `brand/og-image-v2.html` in headless Chrome. A new file name busts the
   share-preview caches; the old `og-image.jpg` is kept for links already shared.
@@ -79,7 +83,7 @@ page. No third-party script, cookie or host on the page — D-236 holds.
   button (mail scanners open links on their own, so a visit never deletes);
   `POST` deletes the address — from that button and from mail apps' own
   one-click Unsubscribe (RFC 8058 header).
-- **`lib/early-access.js`** — shared helpers, the email (HTML and plain
+- **`api/_lib/early-access.js`** — shared helpers, the email (HTML and plain
   text) and the reply pages, all in the site's look. The email's only image
   is the two-card logo, `brand/email-symbol.png`, one file the same for
   everyone — it cannot tell who opened what. The confirm page's art is
@@ -108,8 +112,8 @@ matching box — nobody else, and nobody twice. Every step that reaches real
 people is on Mehmet's word: he approves the words, sees a test copy, and says
 "send".
 
-- **The words** — `campaigns/<slug>.js`, listed in `campaigns/index.js`.
-  Same look and footer as the confirmation email (`lib/sender.js`): the
+- **The words** — `api/_campaigns/<slug>.js`, listed in `api/_campaigns/index.js`.
+  Same look and footer as the confirmation email (`api/_lib/sender.js`): the
   mailbox address, a one-tap unsubscribe with the RFC 8058 header, the
   Privacy Policy, the logo as the only picture, no tracking. A timing claim
   ("days to pay", "interest") needs `conditionLine: true` (D-238); the tests

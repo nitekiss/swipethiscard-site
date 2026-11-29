@@ -2,7 +2,7 @@
 // Sends whatever is armed in Supabase (supabase/early-access-sender.sql):
 // one test copy, or one daily batch of a beta wave or the launch email. It
 // decides nothing itself: who, how many and when are the database's; the
-// words are campaigns/<slug>.js. Nothing is armed → nothing is sent.
+// words are api/_campaigns/<slug>.js. Nothing is armed → nothing is sent.
 //
 // Who may run it:
 //  - Production: Vercel's daily cron only (vercel.json), which signs its call
@@ -12,9 +12,9 @@
 'use strict';
 
 const crypto = require('node:crypto');
-const ea = require('../lib/early-access');
-const { campaignEmail } = require('../lib/sender');
-const campaigns = require('../campaigns');
+const ea = require('./_lib/early-access');
+const { campaignEmail } = require('./_lib/sender');
+const campaigns = require('./_campaigns');
 
 const MAX_BATCH = 90;        // the database's own cap per campaign is lower (daily_cap)
 const GAP_MS = 600;          // under Resend's 2 requests a second

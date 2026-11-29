@@ -4,7 +4,7 @@
 // apps' own "Unsubscribe" (the List-Unsubscribe one-click header, RFC 8058).
 'use strict';
 
-const ea = require('../lib/early-access');
+const ea = require('./_lib/early-access');
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 

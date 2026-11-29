@@ -10,7 +10,7 @@ const { Readable } = require('node:stream');
 process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
 process.env.RESEND_API_KEY = 're_test';
 
-const ea = require('../lib/early-access');
+const ea = require('../api/_lib/early-access');
 const signup = require('../api/early-access');
 const confirm = require('../api/confirm');
 const unsubscribe = require('../api/unsubscribe');

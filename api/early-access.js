@@ -5,7 +5,7 @@
 // list, so the form never reveals who has signed up.
 'use strict';
 
-const ea = require('../lib/early-access');
+const ea = require('./_lib/early-access');
 
 const SENT = {
   icon: 'mail',
