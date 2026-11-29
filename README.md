@@ -101,6 +101,60 @@ page. No third-party script, cookie or host on the page — D-236 holds.
 - **Tests:** `node --test test/*.test.js` (Node 24, no dependencies; fetch is
   mocked, nothing is sent).
 
+## Sending to the list (app roadmap item 16)
+
+Beta waves and the launch email, to **confirmed** people who ticked the
+matching box — nobody else, and nobody twice. Every step that reaches real
+people is on Mehmet's word: he approves the words, sees a test copy, and says
+"send".
+
+- **The words** — `campaigns/<slug>.js`, listed in `campaigns/index.js`.
+  Same look and footer as the confirmation email (`lib/sender.js`): the
+  mailbox address, a one-tap unsubscribe with the RFC 8058 header, the
+  Privacy Policy, the logo as the only picture, no tracking. A timing claim
+  ("days to pay", "interest") needs `conditionLine: true` (D-238); the tests
+  refuse it otherwise. **`live: false` until Mehmet approves the words** — a
+  test-only email can reach a test address and never the list.
+- **Who, how many, when** — one row in `ea_campaign` (Supabase SQL editor):
+  `audience` (`beta` / `launch`), `country` (`US`, `OTHER` or null for
+  everyone), `wave_size` (null: all who chose it), `daily_cap` (default 30),
+  `test_to`. Beta waves go in signup order; a person invited by one beta wave
+  is never in the next. The launch email goes to everyone who asked for it.
+- **The sender** — `api/send-wave.js`, run once a day by Vercel Cron (15:00
+  UTC, 10am Eastern; `vercel.json`) and only if the call carries
+  `CRON_SECRET`. **With no `CRON_SECRET` set, production never sends.** On a
+  preview (behind Vercel's sign-in) the same address shows a "Run the sender
+  now" button instead.
+- **At most once** — each person is recorded as sent *before* their email
+  goes; a failed email is released and retried in the next batch. Each email
+  carries a new unsubscribe link; every earlier link keeps working.
+
+Steps, in the SQL editor:
+
+```sql
+-- 1. Create it (after the campaign file is deployed):
+insert into public.ea_campaign (slug, audience, country, wave_size, test_to)
+values ('beta-1', 'beta', 'US', 100, 'hello@swipethiscard.com');
+-- 2. Test copy: one email to test_to at the next run, then back to 'draft'.
+update public.ea_campaign set state = 'test' where slug = 'beta-1';
+-- 3. On Mehmet's "send" (and with live: true deployed): daily batches begin.
+update public.ea_campaign set state = 'sending' where slug = 'beta-1';
+-- Stop at any time; 'sending' again resumes where it left off.
+update public.ea_campaign set state = 'stopped' where slug = 'beta-1';
+-- Where everything stands (sent, due, stuck):
+select * from public.ea_campaign_report();
+```
+
+- **Budget:** Resend Free is 100 emails a day across both of Tessvane's
+  sites; confirmations may take 60, a wave 30 by default. A launch day bigger
+  than that is spread over days or sent on a paid plan — Mehmet's call.
+- **Database:** `supabase/early-access-sender.sql` (run once, after
+  `early-access.sql`; safe to re-run); `supabase/early-access-sender-verify.sql`
+  checks access and every path on throwaway rows, all rolled back.
+- **Key:** `CRON_SECRET` (Production only), in Vercel → Settings →
+  Environment Variables, set by Mehmet — at least 16 characters, e.g.
+  `openssl rand -base64 32`.
+
 ## Deploy (Vercel, static — no build step)
 
 1. Import this repo in Vercel → **Add New → Project → Import**.

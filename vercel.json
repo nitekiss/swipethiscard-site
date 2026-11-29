@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/send-wave.js": { "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/send-wave", "schedule": "0 15 * * *" }
+  ]
 }
