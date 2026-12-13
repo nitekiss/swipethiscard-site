@@ -32,7 +32,20 @@ Changing this needs Mehmet's word and a new ledger entry first.
 - **`brand/`** — the logo files (light/dark name lockups, symbol, app-icon
   tile), their usage note and the script that draws them. The nav and footer
   marks inline the same symbol. Read `brand/README.md` before using the mark.
-- **`robots.txt`** / **`sitemap.xml`** — crawler directives + sitemap.
+- **`robots.txt`** — a named group for each search engine and AI answer
+  crawler, all allowed, `/api/` closed to all. Keep it in step with any Vercel
+  firewall rule (a crawler allowed here must be allowed there).
+- **`sitemap.xml`** — the four pages. Move a page's `lastmod` only when that
+  page's words change, never for a style or code change.
+- **`llms.txt`** — a plain summary of the site for AI answer tools, written
+  only from words already on the pages. Change it when the pages it quotes
+  change; the checker holds it to the copy rules below.
+- **Structured data** — `index.html` carries one JSON-LD block (Tessvane LLC,
+  the website, the app, the home FAQ); `support.html` carries the support FAQ.
+  The FAQ blocks are the visible FAQs word for word: after editing a FAQ, run
+  `python3 scripts/check-copy.py --faq index.html` (or `support.html`) and
+  paste its output as the block's `mainEntity`. No price offer or App Store
+  link goes in until the app is on the App Store.
 - **`vercel.json`** — `cleanUrls: true` so `/support`, `/privacy`, `/terms`
   serve without the `.html` extension, matching the site's internal links.
 
@@ -50,7 +63,9 @@ Changing this needs Mehmet's word and a new ledger entry first.
   Card).
 - `python3 scripts/check-copy.py` checks all of the above, the Apple Watch
   wording, and that no page loads a third-party script or links to a host
-  outside the allowlist. It must print `check-copy: OK`.
+  outside the allowlist; that the JSON-LD matches the visible FAQs and copy;
+  and that `llms.txt` keeps the same rules and quotes only prices, counts and
+  dates printed on the home page. It must print `check-copy: OK`.
 - `copy/`, `scripts/`, `supabase/` and `test/` are kept off the live site by `.vercelignore`.
 - **Server code lives only under `api/`.** Vercel serves nothing from `api/` as a
   file, and a name starting with `_` is never a function, so the shared code

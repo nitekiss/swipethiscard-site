@@ -10,11 +10,85 @@
 <meta property="og:title" content="SwipeThisCard Support">
 <meta property="og:description" content="Support and answers for SwipeThisCard — the app that shows which of your cards gives today's purchase the longest time to pay.">
 <meta property="og:url" content="https://www.swipethiscard.com/support">
-<meta property="og:image" content="https://swipethiscard.com/og-image.jpg">
+<meta property="og:image" content="https://www.swipethiscard.com/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SwipeThisCard: Same purchase. More days to pay. Every day.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://swipethiscard.com/og-image.jpg">
+<meta name="twitter:image" content="https://www.swipethiscard.com/og-image-v2.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.swipethiscard.com/support#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "The days-to-pay number looks wrong for one of my cards.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The estimated days to pay are counted from the day you buy to the day the statement carrying that purchase is due. It is not \"days until my next payment\", which is the number most people have in their head. Two things produce nearly every mismatch. First, a purchase made on the closing day usually lands on the statement that just closed, not the next one — so it gets the shorter time to pay, not the longer one. Second, the closing day and the due day have to be the ones your issuer actually uses; if you typed the day you happen to pay rather than the printed due date, every number downstream shifts. Open the card, check the two dates against your paper statement, and correct them there. The statement always wins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the app connect to my bank?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and it never will. There is no login, no linked account, no aggregator and no read-only bank connection. You type a handful of facts off your statement — issuer, card name, last four digits, closing day, due day — and the arithmetic runs on your phone. That is also why nothing syncs automatically: the app has no way to know your bank changed a date. When a date changes, you change it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add or edit a card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cards → + to add. Tap any card to edit it. Pick your card from the built-in catalog and the static facts — network, reward type, annual fee — fill themselves in. Anything not in the catalog you can type by hand. The only things you supply either way are the last four digits and the two dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My cards did not appear on my other device.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sync runs through your own iCloud account, not through any server of ours — so the usual three checks apply: Both devices signed in to the same Apple Account. Settings → Apple Account → iCloud → iCloud Drive switched on. SwipeThisCard allowed under that same iCloud list. A first sync after a fresh install can take a few minutes and needs the app open and the device on Wi-Fi. If it still has not arrived after that, write in — that one is worth looking at."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my cards if I stop paying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is deleted. You can still see, export, archive or delete every card. What stops until you come back is the daily ranking, the Purchase Planner, Month, the reminders, the widgets and editing cards. With two cards or fewer, the app stays free and complete — archive back to two and everything works again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I want a refund, or to restore a purchase.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Refunds go through Apple, not through us — every purchase is an App Store purchase and we never see your payment details. Request one at reportaproblem.apple.com, or from Settings → your name → Media & Purchases → Purchase History on your iPhone. To cancel a subscription: Settings → your name → Subscriptions. It keeps working until the period you already paid for runs out. Bought Lifetime or a plan on another device? Settings → Subscription → Restore purchases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you see my cards, or recover them if I lose my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No to both, and the second is the price of the first. We hold no copy of your data because there is no server holding anything — so there is nothing for us to look up, hand over, or lose. Your backup is your own iCloud. Sign in to the same Apple Account on a new device, install the app, and your cards come back from it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A card's details in the catalog are out of date.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Worth telling us — send the card name and what changed, and it goes into the next catalog update. In the meantime you can simply edit the card on your device; anything you type by hand overrides the catalog and stays that way."
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

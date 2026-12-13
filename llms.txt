@@ -1,0 +1,56 @@
+# SwipeThisCard
+
+> SwipeThisCard is an iPhone and iPad app that shows which of the credit cards you already carry gives today's purchase the longest time to pay. You type two dates off a statement you already have; it needs no bank connection and no card numbers. When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide.
+
+Planned for early 2027, on the App Store, for iPhone and iPad. It is made by Tessvane LLC, North Carolina.
+
+## Pages
+
+- [Home](https://www.swipethiscard.com/): what the app does, the features, prices, early access and the questions people ask most
+- [Support](https://www.swipethiscard.com/support): help with days-to-pay numbers, adding cards, iCloud sync, refunds and the card catalog
+- [Privacy Policy](https://www.swipethiscard.com/privacy): what the app and this website collect, and what they never do
+- [Terms](https://www.swipethiscard.com/terms): the terms of use and the subscription terms
+
+## What it is
+
+- Every card closes its statement on its own day, so the same purchase can be due in three weeks on one card and in seven on another. The app counts the estimated days to pay each card gives a purchase and shows which one gives the most. When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide.
+- Today: see which card gives you more time to pay. A home-screen widget shows today's best card without opening the app.
+- Month: every card's due date this month, in one checklist.
+- Purchase Planner: compare cards and dates for a planned purchase.
+- Benefits: see the perks that come with your cards, sorted by type. The perks come from the issuer's own published page for that card product, read and recorded with the date it was read. More than 850 products ship with the app.
+- Cards: every card named the same way: issuer, card name, last four digits.
+- Learn: short, plain pieces on how statements, closing dates and due dates work.
+
+## What it is not
+
+- It is an educational planning tool for understanding credit-card billing cycles. It is not financial advice.
+- It is not a way to borrow money cheaply. It is for people who already pay in full and would rather pay on the latest date their issuer allows.
+- It does not tell you what to buy. It has no opinion about your spending and no idea what you spend.
+- It does not recommend borrowing, spending, or opening any card.
+- Its numbers are estimates from the dates you typed: your issuer can move a date, and your statement is always the authority.
+
+## Privacy
+
+- No bank connection. No full card numbers, CVV or PIN.
+- Your wallet lives on your iPhone and in your own iCloud. Tessvane LLC never sees it.
+- The app's one network call is the card catalog checking for updated card facts: a signed, read-only file, the same for everybody. It sends nothing about you, and you can switch it off.
+- No tracking, no analytics, no ads. This website sets no cookies.
+
+## Prices (as shown on the home page)
+
+- Free: $0, two cards. Today, Month and Cards in full; Purchase Planner and iCloud sync included. No ads, no trial countdown.
+- Unlimited Cards: $2.99 a month or $19.99 a year, first month free for new subscribers. Every card in your wallet, however many that is.
+- Lifetime: $49.99 once. Everything in Unlimited Cards, paid once; never renews.
+
+## Devices
+
+- iPhone: the whole app, with a home-screen widget.
+- iPad: your same wallet, carried over by your own iCloud.
+- Apple Watch: coming in a free update. Not part of the first release.
+
+## Contact
+
+- Email: hello@swipethiscard.com
+- Company: Tessvane LLC, North Carolina
+
+Card names and issuer names are trademarks of their respective owners and are used only to identify those products. SwipeThisCard is not affiliated with, endorsed by, or sponsored by any card issuer or network.

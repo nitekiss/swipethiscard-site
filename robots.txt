@@ -1,5 +1,90 @@
-# SwipeThisCard — allow all crawlers (search + AI answer engines)
+# SwipeThisCard — www.swipethiscard.com
+# Search engines and AI answer tools are welcome on every public page.
+# Each crawler gets its own group because some read only the group that
+# names them. /api/ is the early-access signup's server code: closed to all.
+#
+# KEEP IN STEP: if a firewall or bot-protection rule is ever added on
+# Vercel for this site, it must allow exactly the crawlers named here,
+# and a crawler added here must be added there (docs/SEO_AI_HANDOUT.md,
+# step 6, in the app repository).
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# Apple
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+# Others
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+# Everyone else
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://www.swipethiscard.com/sitemap.xml

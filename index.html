@@ -26,13 +26,120 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "SwipeThisCard",
-  "url": "https://www.swipethiscard.com/",
-  "description": "Same purchase, more days to pay. See which of your cards gives today's purchase the longest time to pay. No bank connection.",
-  "operatingSystem": "iOS",
-  "applicationCategory": "FinanceApplication",
-  "applicationSubCategory": "Personal Finance"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.swipethiscard.com/#org",
+      "name": "Tessvane LLC",
+      "url": "https://tessvane.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.swipethiscard.com/#website",
+      "name": "SwipeThisCard",
+      "url": "https://www.swipethiscard.com/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://www.swipethiscard.com/#org"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://www.swipethiscard.com/#app",
+      "name": "SwipeThisCard",
+      "url": "https://www.swipethiscard.com/",
+      "description": "Same purchase, more days to pay. See which of your cards gives today's purchase the longest time to pay. No bank connection.",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Personal Finance",
+      "publisher": {
+        "@id": "https://www.swipethiscard.com/#org"
+      },
+      "featureList": [
+        "See which card gives you more time to pay.",
+        "Every card’s due date this month, in one checklist.",
+        "Compare cards and dates for a planned purchase.",
+        "See the perks that come with your cards.",
+        "A home-screen widget shows today's best card without opening the app.",
+        "Short, plain pieces on how statements, closing dates and due dates work."
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.swipethiscard.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to connect my bank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You type two dates off a statement you already have. The app has no login screen for a bank and no way to reach one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does “estimated days to pay” mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The days from the day you buy to the due date of the statement that will carry the purchase. It is an estimate from the dates you typed: your issuer can move a date, and your statement is always the authority. When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a way to borrow money cheaply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is for people who already pay in full and would rather pay on the latest date their issuer allows. The days it counts only work one way: When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it tell me what to buy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. It has no opinion about your spending and no idea what you spend. You decide to buy something; the app shows which of your cards gives it the most estimated days to pay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the perks come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the issuer's own published page for that card product, read and recorded with the date it was read. More than 850 products ship with the app, so most cards fill themselves in the moment you pick them. Anything you confirm yourself always wins over the catalog."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the four benefit answers mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No fee: You confirmed a zero on that card yourself. Charges a fee: You confirmed a number, and the number is shown with it. Not published: The issuer page we cite says nothing about this one. That is not the same as free. Not connected: The card is not linked to a product yet, so we know nothing either way. Pick its product and it moves out of here."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my issuer changes a date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change it in the app and every number updates. Because there is no bank connection, the app cannot find out on its own — which is why the statement is always the authority."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the app send anything over the network?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One thing: the card catalog checks for updated card facts — a signed, read-only file, the same for everybody. It sends nothing about you, and you can switch it off. Support goes through your own Mail app: the app writes the message, and you press send."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>

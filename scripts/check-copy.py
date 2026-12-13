@@ -12,10 +12,22 @@ Run from the repo root before every push:  python3 scripts/check-copy.py
 4. Every "Apple Watch" mention reads "Apple Watch: coming in a free update"
    (the meta/alt text is held to the same rule).
 5. No third-party scripts, and no links to hosts outside the allowlist (D-236).
+6. Structured data (JSON-LD) says nothing the page does not: every FAQ on a
+   page has a FAQPage block with the same questions and answers, word for
+   word and in order; the app block's description is the meta description
+   and every featureList item is printed on the page; rules 2 and 4 apply.
+7. llms.txt keeps to the same rules: the condition line beside every
+   days-to-pay claim, no banned words, the Apple Watch wording, links only
+   to allowed hosts, and every price, "more than N" count and "planned for"
+   date it states is printed on the home page.
 
 Exit status 1 on any failure.
+
+To print the FAQPage mainEntity a page should carry (after editing a FAQ):
+    python3 scripts/check-copy.py --faq support.html
 """
 import html
+import json
 import pathlib
 import re
 import sys
@@ -86,9 +98,131 @@ for page in PAGES:
         if host not in LINK_HOSTS:
             fail(page, f"link to outside host: {host}")
 
+
+# ---------- 6. structured data ----------
+
+def words(s):
+    s = html.unescape(s).lower().replace("\u2019", "'")
+    return re.findall(r"[a-z0-9]+", s)
+
+
+def contains_run(hay, needle):
+    return (" " + " ".join(needle) + " ") in (" " + " ".join(hay) + " ")
+
+
+def faq_items(raw):
+    items = []
+    for m in re.finditer(
+        r'<details\b[^>]*>\s*<summary>(.*?)</summary>\s*<div class="ans">(.*?)</div>\s*</details>', raw, re.S
+    ):
+        q = norm(re.sub(r"<svg\b.*?</svg>", "", m.group(1), flags=re.S))
+        a = re.sub(r"<svg\b.*?</svg>", "", m.group(2), flags=re.S)
+        a = re.sub(r"</b>\s*<p>", ": ", a)
+        a = re.sub(r"</(p|li|div)>", " ", a)
+        items.append((q, norm(a)))
+    return items
+
+
+def jsonld_nodes(page, raw):
+    nodes = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as e:
+            fail(page, f"JSON-LD does not parse: {e}")
+            continue
+        nodes.extend(data.get("@graph", [data]))
+    return nodes
+
+
+def strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for v in node.values():
+            yield from strings(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from strings(v)
+
+
+if len(sys.argv) == 3 and sys.argv[1] == "--faq":
+    raw = (ROOT / sys.argv[2]).read_text(encoding="utf-8")
+    print(json.dumps([
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in faq_items(raw)
+    ], ensure_ascii=False, indent=2))
+    sys.exit(0)
+
+for page in PAGES:
+    raw = page.read_text(encoding="utf-8")
+    page_words = words(visible_text(raw))
+    nodes = jsonld_nodes(page, raw)
+    for node in nodes:
+        for value in strings(node):
+            low = value.lower()
+            for word in BANNED:
+                if word in low:
+                    fail(page, f"banned wording in JSON-LD: {word!r}")
+            for m in re.finditer(r"Apple Watch", value):
+                if not value[m.start():].startswith("Apple Watch: coming in a free update"):
+                    fail(page, "JSON-LD Apple Watch claim not in the ruled wording")
+    items = faq_items(raw)
+    faqs = [n for n in nodes if n.get("@type") == "FAQPage"]
+    if items and len(faqs) != 1:
+        fail(page, f"{len(items)} FAQs on the page but {len(faqs)} FAQPage blocks (want 1)")
+    if faqs:
+        entities = faqs[0].get("mainEntity", [])
+        if len(entities) != len(items):
+            fail(page, f"FAQPage has {len(entities)} questions, the page shows {len(items)}")
+        for i, (ent, (q, a)) in enumerate(zip(entities, items), 1):
+            if words(ent.get("name", "")) != words(q):
+                fail(page, f"FAQPage question {i} differs from the page: {q!r}")
+            if words(ent.get("acceptedAnswer", {}).get("text", "")) != words(a):
+                fail(page, f"FAQPage answer {i} differs from the page (question {q!r})")
+    meta = re.search(r'<meta name="description" content="([^"]*)"', raw)
+    for app in (n for n in nodes if n.get("@type") in ("MobileApplication", "SoftwareApplication")):
+        if not meta or app.get("description") != html.unescape(meta.group(1)):
+            fail(page, "app JSON-LD description is not the meta description")
+        for feature in app.get("featureList", []):
+            if not contains_run(page_words, words(feature)):
+                fail(page, f"featureList item not printed on the page: {feature!r}")
+
+# ---------- 7. llms.txt ----------
+
+LLMS = ROOT / "llms.txt"
+if not LLMS.exists():
+    fail(LLMS, "missing")
+else:
+    text = LLMS.read_text(encoding="utf-8")
+    low = text.lower()
+    home_text = visible_text((ROOT / "index.html").read_text(encoding="utf-8"))
+    home_low = re.sub(r"\s+", " ", home_text.lower())
+    if MASTER not in text:
+        fail(LLMS, "condition line missing (copy it from copy/condition-line.txt)")
+    cond_spans = [(m.start(), m.end()) for m in re.finditer(re.escape(MASTER), text)]
+    for m in re.finditer(r"(days|time) to pay|interest[- ]free", low):
+        if not any(abs(m.start() - s) < NEAR or abs(m.start() - e) < NEAR for s, e in cond_spans):
+            fail(LLMS, f"timing claim without the condition line beside it (offset {m.start()})")
+    for word in BANNED:
+        if word in low:
+            fail(LLMS, f"banned wording: {word!r}")
+    for m in re.finditer(r"Apple Watch", text):
+        if not text[m.start():].startswith("Apple Watch: coming in a free update"):
+            fail(LLMS, "Apple Watch claim not in the ruled wording")
+    for m in re.finditer(r"https?://([^/\s)>]+)", text):
+        if m.group(1).lower() not in LINK_HOSTS:
+            fail(LLMS, f"link to outside host: {m.group(1)}")
+    for price in sorted(set(re.findall(r"\$\d+(?:\.\d\d)?", text))):
+        if price not in home_text:
+            fail(LLMS, f"price {price} is not printed on the home page")
+    for phrase in sorted(set(re.findall(r"more than \d[\d,]*", low) + re.findall(r"planned for [a-z]+ \d{4}", low))):
+        if phrase not in home_low:
+            fail(LLMS, f"{phrase!r} is not printed on the home page")
+
 if failures:
     print("check-copy: FAIL")
     for f in failures:
         print("  -", f)
     sys.exit(1)
-print(f"check-copy: OK ({len(PAGES)} pages, condition line: {MASTER[:40]}...)")
+print(f"check-copy: OK ({len(PAGES)} pages + llms.txt, JSON-LD in step, condition line: {MASTER[:40]}...)")
