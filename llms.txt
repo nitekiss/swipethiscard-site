@@ -6,10 +6,36 @@ Planned for early 2027, on the App Store, for iPhone and iPad. It is made by Tes
 
 ## Pages
 
-- [Home](https://www.swipethiscard.com/): what the app does, the features, prices, early access and the questions people ask most
+- [Home](https://www.swipethiscard.com/): what the app does, the features, prices and early access
+- [Questions and answers](https://www.swipethiscard.com/faq): every common question about the app, privacy, prices and purchases, answered in full
 - [Support](https://www.swipethiscard.com/support): help with days-to-pay numbers, adding cards, iCloud sync, refunds and the card catalog
 - [Privacy Policy](https://www.swipethiscard.com/privacy): what the app and this website collect, and what they never do
 - [Terms](https://www.swipethiscard.com/terms): the terms of use and the subscription terms
+
+## Common questions
+
+- What is SwipeThisCard?
+- Which of my cards gives a purchase the most time to pay?
+- What does “estimated days to pay” mean?
+- Is this a way to borrow money cheaply?
+- Does it tell me what to buy?
+- When can I get it, and on which devices?
+- Does the app connect to my bank?
+- Does it need my card number?
+- Does the app send anything over the network?
+- Can you see my cards, or recover them if I lose my phone?
+- The days-to-pay number looks wrong for one of my cards.
+- How do I add or edit a card?
+- What if my issuer changes a date?
+- Where do the perks come from?
+- What do the four benefit answers mean?
+- A card's details in the catalog are out of date.
+- My cards did not appear on my other device.
+- How much does it cost?
+- What happens to my cards if I stop paying?
+- I want a refund, or to restore a purchase.
+
+Every answer is at https://www.swipethiscard.com/faq.
 
 ## What it is
 

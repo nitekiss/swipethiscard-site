@@ -3,9 +3,11 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/send-wave.js": { "maxDuration": 60 }
+    "api/send-wave.js": { "maxDuration": 60 },
+    "api/indexnow.js": { "maxDuration": 15 }
   },
   "crons": [
-    { "path": "/api/send-wave", "schedule": "0 15 * * *" }
+    { "path": "/api/send-wave", "schedule": "0 15 * * *" },
+    { "path": "/api/indexnow", "schedule": "17 14 * * *" }
   ]
 }

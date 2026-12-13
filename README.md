@@ -1,7 +1,7 @@
 # SwipeThisCard — marketing site
 
-The public site for the SwipeThisCard app: landing page, support, privacy, and
-terms. Static HTML, no build step, no analytics — matches the app's own
+The public site for the SwipeThisCard app: landing page, questions and answers,
+support, privacy, and terms. Static HTML, no build step, no analytics — matches the app's own
 privacy stance. The one server piece is the early-access signup (three small
 Vercel functions in `api/`, below).
 
@@ -18,6 +18,10 @@ Changing this needs Mehmet's word and a new ledger entry first.
 - **`index.html`** — the landing page (`/`). Device claim: iPhone (with the
   home-screen widget) and iPad; Apple Watch only ever as "Apple Watch: coming
   in a free update" (D-238). One early-access section at the bottom.
+- **`faq.html`** — served at `/faq`: every common question and its full
+  answer, open on the page, in four groups (D-242). **The one list.** Home and
+  Support each show four of its questions, word for word, with a link here.
+  To change an answer, change it here and anywhere it is repeated.
 - **`support.html`** — served at `/support` (clean URL via `vercel.json`).
 - **`privacy.html`** — served at `/privacy`. In effect: Tessvane LLC (North
   Carolina) is formed, and the "not yet in effect" notice came off with the
@@ -35,19 +39,31 @@ Changing this needs Mehmet's word and a new ledger entry first.
 - **`robots.txt`** — a named group for each search engine and AI answer
   crawler, all allowed, `/api/` closed to all. Keep it in step with any Vercel
   firewall rule (a crawler allowed here must be allowed there).
-- **`sitemap.xml`** — the four pages. Move a page's `lastmod` only when that
-  page's words change, never for a style or code change.
+- **`api/_lib/site-pages.json`** — the one list of pages: address, file,
+  date, and a fingerprint of the page's words (title, description and body;
+  not the header or footer). A new page goes here first.
+- **`sitemap.xml`** — drawn from `site-pages.json`; never edit it by hand.
+  After changing a page's words run `python3 scripts/check-copy.py --stamp`:
+  it moves that page's date and rewrites the sitemap. A style or code change
+  leaves the fingerprint, and so the date, alone.
+- **`indexnow-key.txt`** — the public IndexNow key (it must be served at the
+  site root; the same value is in `api/_lib/indexnow.js`). Not a secret.
 - **`llms.txt`** — a plain summary of the site for AI answer tools, written
   only from words already on the pages. Change it when the pages it quotes
   change; the checker holds it to the copy rules below.
 - **Structured data** — `index.html` carries one JSON-LD block (Tessvane LLC,
-  the website, the app, the home FAQ); `support.html` carries the support FAQ.
-  The FAQ blocks are the visible FAQs word for word: after editing a FAQ, run
-  `python3 scripts/check-copy.py --faq index.html` (or `support.html`) and
-  paste its output as the block's `mainEntity`. No price offer or App Store
-  link goes in until the app is on the App Store.
-- **`vercel.json`** — `cleanUrls: true` so `/support`, `/privacy`, `/terms`
-  serve without the `.html` extension, matching the site's internal links.
+  the website, the app). **FAQPage markup lives on `faq.html` only** (D-242),
+  the visible questions word for word: after editing it, run
+  `python3 scripts/check-copy.py --faq faq.html` and paste its output as the
+  block's `mainEntity`, keep `llms.txt`'s "Common questions" list in step,
+  then run `--stamp`. No price offer or App Store link goes in until the app
+  is on the App Store.
+- **Keeping /faq current** — whenever an app feature ships, changes or is
+  dropped, re-read `/faq` in the same change and propose wording (Mehmet
+  approves customer-facing words before they go live).
+- **`vercel.json`** — `cleanUrls: true` so `/faq`, `/support`, `/privacy`,
+  `/terms` serve without the `.html` extension, matching the site's internal
+  links; and the two daily jobs (below).
 
 ## Copy rules (D-238) — run the checker before every push
 
@@ -65,7 +81,9 @@ Changing this needs Mehmet's word and a new ledger entry first.
   wording, and that no page loads a third-party script or links to a host
   outside the allowlist; that the JSON-LD matches the visible FAQs and copy;
   and that `llms.txt` keeps the same rules and quotes only prices, counts and
-  dates printed on the home page. It must print `check-copy: OK`.
+  dates printed on the home page; that every question shown outside `/faq`
+  matches `/faq` word for word; and that every page's date moved when its
+  words did. It must print `check-copy: OK`.
 - `copy/`, `scripts/`, `supabase/` and `test/` are kept off the live site by `.vercelignore`.
 - **Server code lives only under `api/`.** Vercel serves nothing from `api/` as a
   file, and a name starting with `_` is never a function, so the shared code
@@ -173,6 +191,22 @@ select * from public.ea_campaign_report();
 - **Key:** `CRON_SECRET` (Production only), in Vercel → Settings →
   Environment Variables, set by Mehmet — at least 16 characters, e.g.
   `openssl rand -base64 32`.
+
+## IndexNow — telling Bing about changed pages (D-242)
+
+IndexNow lets Bing, Yandex and others hear about a changed page within
+minutes instead of waiting for a crawl. Google does not use it; it reads the
+sitemap.
+
+- **Daily:** `api/indexnow.js`, run by Vercel Cron at 14:17 UTC, signed with
+  the same `CRON_SECRET` as the sender (no secret, no run; previews never
+  send). It sends the pages whose date in `site-pages.json` is in the last
+  three days; a quiet day sends nothing; a refusal is logged and the next
+  day tries again.
+- **By hand**, after a launch or a big change, once the deploy is live:
+  `node scripts/indexnow.js --all` (or `--changed`, or the full addresses).
+  Then look at Bing Webmaster Tools → IndexNow.
+- Only this site's own page addresses and the public key are ever sent.
 
 ## Deploy (Vercel, static — no build step)
 

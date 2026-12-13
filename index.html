@@ -68,76 +68,6 @@
         "A home-screen widget shows today's best card without opening the app.",
         "Short, plain pieces on how statements, closing dates and due dates work."
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.swipethiscard.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Do I need to connect my bank?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. You type two dates off a statement you already have. The app has no login screen for a bank and no way to reach one."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does “estimated days to pay” mean?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The days from the day you buy to the due date of the statement that will carry the purchase. It is an estimate from the dates you typed: your issuer can move a date, and your statement is always the authority. When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this a way to borrow money cheaply?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. It is for people who already pay in full and would rather pay on the latest date their issuer allows. The days it counts only work one way: When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does it tell me what to buy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Never. It has no opinion about your spending and no idea what you spend. You decide to buy something; the app shows which of your cards gives it the most estimated days to pay."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where do the perks come from?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "From the issuer's own published page for that card product, read and recorded with the date it was read. More than 850 products ship with the app, so most cards fill themselves in the moment you pick them. Anything you confirm yourself always wins over the catalog."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What do the four benefit answers mean?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No fee: You confirmed a zero on that card yourself. Charges a fee: You confirmed a number, and the number is shown with it. Not published: The issuer page we cite says nothing about this one. That is not the same as free. Not connected: The card is not linked to a product yet, so we know nothing either way. Pick its product and it moves out of here."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if my issuer changes a date?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Change it in the app and every number updates. Because there is no bank connection, the app cannot find out on its own — which is why the statement is always the authority."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does the app send anything over the network?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "One thing: the card catalog checks for updated card facts — a signed, read-only file, the same for everybody. It sends nothing about you, and you can switch it off. Support goes through your own Mail app: the app writes the message, and you press send."
-          }
-        }
-      ]
     }
   ]
 }
@@ -200,6 +130,7 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 8
 .brand span{font-weight:700;font-size:16.5px;letter-spacing:-.03em}
 .nav-links{display:none;gap:24px;font-size:14.5px}
 @media(min-width:700px){.nav-links{display:flex}}
+@media(max-width:699px){.nav-links{display:flex}.nav-links a:not(.m){display:none}}
 .nav-links a{color:var(--text-2);text-decoration:none}
 .nav-links a:hover{color:var(--accent)}
 
@@ -467,6 +398,7 @@ section .ink-card .ink-cap .illus{background:#14273A;border-color:#26405A;color:
 .li-sub{display:block;margin-top:3px;font-size:13.2px;color:var(--ash)}
 .lifetime .p .per{font-size:14px;font-weight:400;letter-spacing:0;color:var(--text-2);font-family:var(--display)}
 .ans .states{margin-top:8px}
+.faq-all{margin-top:18px;font-weight:500}
 footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
 </style>
 </head>
@@ -477,7 +409,7 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
     <span>SwipeThisCard</span>
   </a>
   <div class="nav-links">
-    <a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#early-access">Early access</a>
+    <a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a class="m" href="/faq">FAQ</a><a href="#early-access">Early access</a>
   </div>
 </div></nav>
 
@@ -734,12 +666,9 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
 <section id="faq" style="padding-top:0"><div class="wrap">
   <div class="eyebrow">Questions</div>
   <h2 style="margin:14px 0 0;max-width:18ch">The longer answers.</h2>
+  <!-- Word for word from /faq, the one list (scripts/check-copy.py). No FAQPage markup here. -->
   <div class="faq">
     <details open>
-      <summary>Do I need to connect my bank?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="ans"><p>No. You type two dates off a statement you already have. The app has no login screen for a bank and no way to reach one.</p></div>
-    </details>
-    <details>
       <summary>What does &ldquo;estimated days to pay&rdquo; mean?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="ans">
         <p>The days from the day you buy to the due date of the statement that will carry the purchase. It is an estimate from the dates you typed: your issuer can move a date, and your statement is always the authority.</p>
@@ -754,30 +683,11 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
       </div>
     </details>
     <details>
-      <summary>Does it tell me what to buy?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="ans"><p>Never. It has no opinion about your spending and no idea what you spend. You decide to buy something; the app shows which of your cards gives it the most estimated days to pay.</p></div>
-    </details>
-    <details>
-      <summary>Where do the perks come from?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <summary>Does the app connect to my bank?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="ans">
-        <p>From the issuer's own published page for that card product, read and recorded with the date it was read. More than 850 products ship with the app, so most cards fill themselves in the moment you pick them.</p>
-        <p>Anything you confirm yourself always wins over the catalog.</p>
+        <p>No, and it never will. There is no login, no linked account, no aggregator and no read-only bank connection. You type a handful of facts off your statement — issuer, card name, last four digits, closing day, due day — and the arithmetic runs on your phone.</p>
+        <p>That is also why nothing syncs automatically: the app has no way to know your bank changed a date. When a date changes, you change it.</p>
       </div>
-    </details>
-    <details>
-      <summary>What do the four benefit answers mean?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="ans">
-        <div class="states">
-          <div class="state"><svg viewBox="0 0 20 20" fill="none" stroke="#0072B2" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6.2 10.2l2.6 2.6 5-5.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>No fee</b><p>You confirmed a zero on that card yourself.</p></div></div>
-          <div class="state"><svg viewBox="0 0 20 20" fill="none" stroke="#E69F00" stroke-width="1.9" aria-hidden="true"><path d="M10 2.8L18.4 17H1.6z" stroke-linejoin="round"/><path d="M10 8v3.6M10 14.2v.1" stroke-linecap="round"/></svg><div><b>Charges a fee</b><p>You confirmed a number, and the number is shown with it.</p></div></div>
-          <div class="state"><svg viewBox="0 0 20 20" fill="none" stroke="#5A6672" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.9 7.9a2.2 2.2 0 113 2v1.5" stroke-linecap="round"/><path d="M10.9 14.3v.1" stroke-linecap="round"/></svg><div><b>Not published</b><p>The issuer page we cite says nothing about this one. That is not the same as free.</p></div></div>
-          <div class="state"><svg viewBox="0 0 20 20" fill="none" stroke="#5A6672" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke-dasharray="3 3.2"/><path d="M6.8 10h6.4" stroke-linecap="round"/></svg><div><b>Not connected</b><p>The card is not linked to a product yet, so we know nothing either way. Pick its product and it moves out of here.</p></div></div>
-        </div>
-      </div>
-    </details>
-    <details>
-      <summary>What if my issuer changes a date?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="ans"><p>Change it in the app and every number updates. Because there is no bank connection, the app cannot find out on its own &mdash; which is why the statement is always the authority.</p></div>
     </details>
     <details>
       <summary>Does the app send anything over the network?<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -787,6 +697,7 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
       </div>
     </details>
   </div>
+  <p class="faq-all"><a href="/faq">All questions and answers <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>
 
 <!-- ============== EARLY ACCESS (the one sign-up) ============== -->
@@ -830,7 +741,7 @@ footer .legal[data-copy]{border-left:2px solid var(--amber);padding-left:11px}
       <svg width="28" height="22" viewBox="134.93 220.92 751.11 585.79" aria-hidden="true"><g transform="translate(602.5 438.25) rotate(16) scale(0.9286)"><rect x="-280" y="-176" width="560" height="352" rx="52" fill="#E69F00"/><rect x="-224" y="-112" width="112" height="80" rx="14" fill="#0D1B2A"/></g><g transform="translate(433 593) rotate(-10)"><rect x="-280" y="-176" width="560" height="352" rx="52" fill="#0072B2"/><rect x="-224" y="-112" width="112" height="80" rx="14" fill="#0D1B2A"/></g></svg>
       <span style="font-weight:700;font-size:16.5px;letter-spacing:-.03em;color:#fff">SwipeThisCard</span>
     </div>
-    <div class="foot-links"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@swipethiscard.com">hello@swipethiscard.com</a></div>
+    <div class="foot-links"><a href="/faq">FAQ</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@swipethiscard.com">hello@swipethiscard.com</a></div>
     <p class="legal">SwipeThisCard is an educational planning tool for understanding credit-card billing cycles. It is not financial advice. It ranks the cards you already hold by the estimated days to pay each gives a purchase, from the dates you type in; it does not recommend borrowing, spending, or opening any card. Your statement is always the authority.</p>
     <p class="legal" data-copy="condition-line">When you pay each statement in full by its due date. Carrying a balance can mean interest starts on new purchases right away. Your card's terms decide.</p>
   </div>

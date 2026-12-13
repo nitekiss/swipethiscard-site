@@ -1,0 +1,46 @@
+{
+  "_note": "The one list of pages (D-242). sitemap.xml is drawn from it and the IndexNow job reads it. Never edit lastmod or words by hand: run python3 scripts/check-copy.py --stamp after changing a page's words.",
+  "site": "https://www.swipethiscard.com",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "lastmod": "2026-12-13",
+      "changefreq": "weekly",
+      "priority": "1.0",
+      "words": "3f12ec4165152b0b"
+    },
+    {
+      "path": "/faq",
+      "file": "faq.html",
+      "lastmod": "2026-12-13",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "words": "b6f4f5118a07bd76"
+    },
+    {
+      "path": "/support",
+      "file": "support.html",
+      "lastmod": "2026-12-13",
+      "changefreq": "monthly",
+      "priority": "0.5",
+      "words": "36edd49f81540b90"
+    },
+    {
+      "path": "/privacy",
+      "file": "privacy.html",
+      "lastmod": "2026-11-29",
+      "changefreq": "monthly",
+      "priority": "0.3",
+      "words": "45a61d5215ed154b"
+    },
+    {
+      "path": "/terms",
+      "file": "terms.html",
+      "lastmod": "2026-11-29",
+      "changefreq": "monthly",
+      "priority": "0.3",
+      "words": "1d1accbc3a5c00fb"
+    }
+  ]
+}
